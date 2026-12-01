@@ -1,0 +1,6 @@
+VERSÃO 76 — CONTRASTE DOS ÍCONES E MINHA CONTA
+- Ícones dos cartões com terracota escuro e fundo areia para maior contraste.
+- Ícones de pastas de ministérios e módulos administrativos ajustados.
+- Botão Minha conta atualizado para terracota com texto marfim e detalhe dourado.
+- Rodapé mantido com ícones claros sobre fundo terracota.
+- Cache atualizado para v76.
