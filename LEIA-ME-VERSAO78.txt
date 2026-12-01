@@ -1,0 +1,2 @@
+VERSÃO 78 — CORREÇÃO DEFINITIVA DAS CORES DO CALENDÁRIO
+Corrigidas as cores inline geradas pelo JavaScript, que estavam forçando o azul mesmo com CSS terracota. Datas comuns agora usam marfim, datas com eventos usam argila e seleção usa terracota escuro.
