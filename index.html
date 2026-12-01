@@ -358,7 +358,7 @@ footer{color:#795F54!important}
 
 
 
-/* Ajustes de contraste — versão 76 */
+/* Ajustes de contraste — versão 77 */
 .tile .ico{
   color:#7B3F2D!important;
   background:#E8C6B2!important;
@@ -387,6 +387,16 @@ footer{color:#795F54!important}
 .account-menu{background:#FFF8F1!important;border-color:#D9BBA9!important}
 .account-menu button:not(.danger){background:#EBD5C5!important;color:#713B2B!important}
 nav button span,nav .nav-instagram span{ text-shadow:0 1px 1px rgba(0,0,0,.16); }
+
+
+/* VERSAO 77 — calendario totalmente alinhado a paleta terracota */
+.calendar .day:not(.empty){background:#FFF8F1!important;color:#50382F!important;border-color:#E1C8B8!important}
+.calendar .day.has-event{background:#E7C2A8!important;border-color:#B87859!important;color:#713D2E!important}
+.calendar .day.selected{background:#995941!important;border-color:#995941!important;color:#FFF8F1!important}
+.calendar .day.selected.has-event{background:#995941!important;border-color:#995941!important;color:#FFF8F1!important}
+.calendar .day.selected::after{background:#F2C98F!important}
+.calendar-detail{background:#F5E8DE!important;border-color:#DDBEAA!important;color:#62463A!important}
+.calendar-detail strong,.calendar-month{color:#854632!important}
 
 </style>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -1167,7 +1177,7 @@ function renderCalendar(calendarId,detailId,year,month){
  ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].forEach(label=>{const th=document.createElement('th');th.textContent=label;th.setAttribute('scope','col');th.style.cssText='display:table-cell!important;width:14.2857%!important;text-align:center!important;vertical-align:middle!important;padding:5px 0!important;border:0!important;background:transparent!important;color:#d7b15c!important;font:700 clamp(9px,2.7vw,12px)/1.2 system-ui,sans-serif!important;white-space:nowrap!important;';headRow.appendChild(th)});
  thead.appendChild(headRow);table.appendChild(thead);
  const tbody=document.createElement('tbody');let day=1;const offset=first.getDay();
- while(day<=total){const tr=document.createElement('tr');tr.style.cssText='display:table-row!important;';for(let col=0;col<7;col++){const td=document.createElement('td');td.style.cssText='display:table-cell!important;width:14.2857%!important;padding:1px!important;text-align:center!important;vertical-align:middle!important;border:0!important;background:transparent!important;';if((day===1&&col<offset)||day>total){td.innerHTML='&nbsp;'}else{const n=day,key=year+'-'+String(month).padStart(2,'0')+'-'+String(n).padStart(2,'0'),event=churchEvents[key],btn=document.createElement('button');btn.type='button';btn.textContent=n;btn.className='day'+(event?' has-event':'');btn.style.cssText='appearance:none!important;-webkit-appearance:none!important;display:block!important;box-sizing:border-box!important;width:100%!important;max-width:42px!important;height:auto!important;aspect-ratio:1/1!important;margin:0 auto!important;padding:0!important;border-radius:50%!important;border:1px solid '+(event?'#c49a45':'transparent')+'!important;background:'+(event?'#d7b15c':'#1b2a49')+'!important;color:'+(event?'#15213a':'#f4ead6')+'!important;font:600 clamp(11px,3.2vw,14px)/1 system-ui,sans-serif!important;';if(event){btn.setAttribute('aria-label',n+' - '+event.title);btn.addEventListener('click',()=>{el.querySelectorAll('button.day').forEach(b=>{b.style.background=b.classList.contains('has-event')?'#d7b15c':'#1b2a49';b.style.color=b.classList.contains('has-event')?'#15213a':'#f4ead6'});btn.style.background='#f3dfad';btn.style.color='#15213a';detail.innerHTML='<strong>'+event.title+'</strong><br>'+String(n).padStart(2,'0')+'/'+String(month).padStart(2,'0')+'/'+year+' · '+event.time+'<br>'+event.place;});}td.appendChild(btn);day++;}tr.appendChild(td)}tbody.appendChild(tr)}
+ while(day<=total){const tr=document.createElement('tr');tr.style.cssText='display:table-row!important;';for(let col=0;col<7;col++){const td=document.createElement('td');td.style.cssText='display:table-cell!important;width:14.2857%!important;padding:1px!important;text-align:center!important;vertical-align:middle!important;border:0!important;background:transparent!important;';if((day===1&&col<offset)||day>total){td.innerHTML='&nbsp;'}else{const n=day,key=year+'-'+String(month).padStart(2,'0')+'-'+String(n).padStart(2,'0'),event=churchEvents[key],btn=document.createElement('button');btn.type='button';btn.textContent=n;btn.className='day'+(event?' has-event':'');btn.style.cssText='appearance:none!important;-webkit-appearance:none!important;display:block!important;box-sizing:border-box!important;width:100%!important;max-width:42px!important;height:auto!important;aspect-ratio:1/1!important;margin:0 auto!important;padding:0!important;border-radius:50%!important;border:1px solid '+(event?'#c49a45':'transparent')+'!important;background:'+(event?'#d7b15c':'#1b2a49')+'!important;color:'+(event?'#15213a':'#f4ead6')+'!important;font:600 clamp(11px,3.2vw,14px)/1 system-ui,sans-serif!important;';if(event){btn.setAttribute('aria-label',n+' - '+event.title);btn.addEventListener('click',()=>{el.querySelectorAll('button.day').forEach(b=>{b.style.background=b.classList.contains('has-event')?'#d7b15c':'#1b2a49';b.style.color=b.classList.contains('has-event')?'#15213a':'#f4ead6'});btn.style.background='#995941';btn.style.color='#FFF8F1';detail.innerHTML='<strong>'+event.title+'</strong><br>'+String(n).padStart(2,'0')+'/'+String(month).padStart(2,'0')+'/'+year+' · '+event.time+'<br>'+event.place;});}td.appendChild(btn);day++;}tr.appendChild(td)}tbody.appendChild(tr)}
  table.appendChild(tbody);el.appendChild(table);
 }
 let homeMonth=new Date(2026,11,1), agendaMonth=new Date(2026,11,1);
@@ -1863,6 +1873,16 @@ document.getElementById('exportCellRequestsPdf')?.addEventListener('click',()=>{
  const esc=v=>String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
  const headers=Object.keys(rows[0]);
  popup.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solicitações de células</title><style>body{font:14px Arial,sans-serif;color:#222;padding:24px}h1{font-size:20px;color:#681d28}p{color:#555}.meta{margin-bottom:18px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #bbb;padding:7px;text-align:left;vertical-align:top}th{background:#f4ebdd;color:#681d28}@media print{body{padding:0}button{display:none}thead{display:table-header-group}tr{break-inside:avoid}}\n.birthday-list{display:grid;gap:8px;margin-top:10px}\n.birthday-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}\n.birthday-row strong{display:block;color:var(--navy);font-size:14px}\n.birthday-row small{display:block;color:var(--muted);margin-top:3px}\n.birthday-date{flex:0 0 auto;font-weight:700;color:var(--wine);background:#f7f1e7;border-radius:9px;padding:7px 10px;font-variant-numeric:tabular-nums}\n.birthday-today{border-color:var(--gold);background:#fffaf0}\n
+
+/* VERSAO 77 — calendario totalmente alinhado a paleta terracota */
+.calendar .day:not(.empty){background:#FFF8F1!important;color:#50382F!important;border-color:#E1C8B8!important}
+.calendar .day.has-event{background:#E7C2A8!important;border-color:#B87859!important;color:#713D2E!important}
+.calendar .day.selected{background:#995941!important;border-color:#995941!important;color:#FFF8F1!important}
+.calendar .day.selected.has-event{background:#995941!important;border-color:#995941!important;color:#FFF8F1!important}
+.calendar .day.selected::after{background:#F2C98F!important}
+.calendar-detail{background:#F5E8DE!important;border-color:#DDBEAA!important;color:#62463A!important}
+.calendar-detail strong,.calendar-month{color:#854632!important}
+
 </style></head><body><h1>Igreja Comunidade Evangélica da Aliança</h1><h2>Solicitações de interesse em células</h2><p class="meta">Gerado em '+esc(new Date().toLocaleString('pt-BR'))+' · '+rows.length+' solicitação(ões)</p><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map(h=>'<td>'+esc(r[h])+'</td>').join('')+'</tr>').join('')+'</tbody></table><p>Use a opção Imprimir do navegador e escolha Salvar como PDF.</p><button onclick="window.print()">Imprimir / Salvar como PDF</button></body></html>`);;
  popup.document.close();msg.textContent='Relatório preparado. Na nova aba, escolha Imprimir e depois Salvar como PDF.';
 });

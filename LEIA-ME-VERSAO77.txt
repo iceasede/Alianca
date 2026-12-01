@@ -1,0 +1,2 @@
+VERSÃO 77 — CALENDÁRIO TERRACOTA
+Calendário mensal alinhado à identidade terracota: dias comuns em marfim, datas com eventos em argila e seleção em terracota escuro. Corrigidas também as cores inline aplicadas ao selecionar datas para impedir retorno do azul.
