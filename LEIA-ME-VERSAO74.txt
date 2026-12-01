@@ -1,0 +1,10 @@
+VERSÃO 74 — PASTAS DE MINISTÉRIOS E DEPARTAMENTOS
+
+Diaconato e Líderes de Células agora aparecem como cartões/pastas independentes,
+no mesmo padrão visual de Louvor, Espaço Kids, Mulheres, Homens e Mídia da Igreja.
+Ao tocar no cartão, a pasta se expande em largura total e mostra seu conteúdo.
+Foram preservados os IDs, formulários, controles de acesso e funções existentes:
+- Diaconato: escala de serviço, recepção e cadastro de visitantes.
+- Líderes de Células: estudos para células, orientações e materiais de apoio.
+
+Esta atualização reorganiza a interface; não altera o banco de dados Supabase.

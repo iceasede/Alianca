@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d172d">
+<meta name="theme-color" content="#995941">
 <meta name="description" content="Aplicativo oficial da Igreja Comunidade Evangélica da Aliança">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Igreja Comunidade Evangélica da Aliança</title>
@@ -290,18 +290,72 @@ nav button.active,nav .nav-instagram:active{color:#e4bd69}
 @media(max-width:430px){header{padding-top:18px}.brand strong{font-size:12px}main{padding-left:12px;padding-right:12px}.grid{gap:10px}}
 
 
-/* Departamentos organizados em campos expansíveis — versão 73 */
-.ministry-group{padding:0!important;overflow:hidden;margin-top:14px}
-.ministry-group>summary{list-style:none;display:flex;align-items:center;gap:13px;padding:17px 18px;cursor:pointer;color:var(--navy);font-size:15px}
-.ministry-group>summary::-webkit-details-marker{display:none}
-.ministry-group>summary:after{content:'＋';margin-left:auto;color:var(--gold);font-size:22px;font-weight:400}
-.ministry-group[open]>summary:after{content:'−'}
-.ministry-group>summary>span:nth-child(2){display:grid;gap:4px}
-.ministry-group>summary strong{font-size:15px;color:var(--navy)}
-.ministry-group>summary small{font-size:11px;color:var(--muted);font-weight:400;line-height:1.4}
-.ministry-summary-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;background:#f4eadd;color:var(--navy);font-size:21px}
-.ministry-group-content{padding:0 16px 16px;border-top:1px solid var(--line)}
+/* Pastas de departamentos no mesmo padrão visual dos cartões de ministérios — versão 74 */
+.ministry-folder-grid{align-items:stretch}
+.ministry-folder-grid>.ministry-group{margin:0!important;padding:0!important;overflow:hidden;min-width:0;align-self:stretch;background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 16px rgba(104,29,40,.07)}
+.ministry-folder-grid>.ministry-group>summary{list-style:none;min-height:174px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 12px;cursor:pointer;text-align:center;color:var(--ink)}
+.ministry-folder-grid>.ministry-group>summary::-webkit-details-marker{display:none}
+.ministry-folder-grid>.ministry-group>summary:after{content:'';display:none}
+.ministry-folder-grid>.ministry-group>summary>span:nth-child(2){display:grid;gap:6px;justify-items:center}
+.ministry-folder-grid>.ministry-group>summary strong{font-size:14px;color:var(--ink);font-weight:750}
+.ministry-folder-grid>.ministry-group>summary small{font-size:11px;color:var(--muted);font-weight:400;line-height:1.4}
+.ministry-folder-grid .ministry-summary-icon{width:62px;height:62px;flex:0 0 62px;border-radius:50%;display:grid;place-items:center;background:#dfe5f5;color:var(--navy);font-size:27px}
+.ministry-folder-grid>.ministry-group[open]{grid-column:1/-1}
+.ministry-folder-grid>.ministry-group[open]>summary{min-height:0;height:auto;flex-direction:row;justify-content:flex-start;text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ministry-folder-grid>.ministry-group[open]>summary>span:nth-child(2){justify-items:start}
+.ministry-folder-grid>.ministry-group[open]>summary:after{content:'−';display:block;margin-left:auto;color:var(--gold);font-size:22px}
+.ministry-folder-grid>.ministry-group[open] .ministry-summary-icon{width:42px;height:42px;flex-basis:42px;border-radius:13px;font-size:21px}
+.ministry-group-content{padding:0 16px 16px}
 .ministry-group-content>.section-head:first-child{margin-top:16px}
+@media(max-width:430px){.ministry-folder-grid>.ministry-group>summary{min-height:150px;padding:14px 8px}.ministry-folder-grid .ministry-summary-icon{width:56px;height:56px;flex-basis:56px}}
+
+/* Identidade visual terracota — versão 75 */
+:root{
+ --navy:#995941; --navy2:#854632; --gold:#C18A55;
+ --cream:#EBD5C5; --ink:#50382F; --muted:#795F54;
+ --white:#FFF8F1; --line:#D9BBA9;
+ color-scheme:light;
+}
+html,body{background:#EBD5C5!important;color:#50382F!important}
+body{background:linear-gradient(180deg,#EBD5C5 0%,#F3E6DC 52%,#EBD5C5 100%)!important}
+header{background:#995941!important;color:#FFF8F1!important;border-bottom:1px solid #C18A55!important;box-shadow:0 5px 20px rgba(80,56,47,.12)!important}
+header .brand strong,header h1{color:#FFF8F1!important;text-shadow:none!important}
+header .brand small,header p{color:#F3DFD2!important}
+header .brand .anniversary{color:#F0C995!important}
+header .brand .anniversary:before,header .brand .anniversary:after{background:#E0B77F!important}
+h2,.panel h3,.home-center .year-verse,.calendar-month{color:#854632!important}
+.eyebrow{color:#A86A4F!important}
+.tile,.panel{background:#FFF8F1!important;border-color:#D9BBA9!important;color:#50382F!important;box-shadow:0 4px 16px rgba(105,66,49,.09)!important}
+.tile b,.tile strong,.event strong{color:#50382F!important}
+.tile small,.panel p,.event small{color:#795F54!important}
+button.primary{background:#995941!important;color:#FFF8F1!important}
+button.ghost{background:#FFF8F1!important;color:#854632!important;border-color:#D9BBA9!important}
+nav{background:#854632!important;border-top:1px solid #C18A55!important;box-shadow:0 -4px 18px rgba(80,56,47,.13)!important}
+nav button,nav .nav-instagram{color:#F3DFD2!important}
+nav button.active,nav .nav-instagram:active{color:#F2C98F!important}
+nav button span,nav .nav-instagram span{color:inherit!important}
+.date,.visit-schedule div{background:#F1DED1!important;border-color:#DFC2B0!important;color:#854632!important}
+.visit-schedule strong{color:#854632!important}
+.visit-schedule span{color:#795F54!important}
+.notice,.calendar-detail{background:#F5E8DE!important;border-color:#DDBEAA!important;color:#62463A!important}
+.calendar-detail strong{color:#854632!important}
+.calendar .day{color:#50382F!important;background:#FFF8F1!important;border-color:#E1C8B8!important}
+.calendar .day.has-event{background:#E7C2A8!important;border-color:#B87859!important;color:#713D2E!important}
+.calendar .day.has-event::after{background:#995941!important}
+.calendar .day.selected{background:#995941!important;border-color:#995941!important;color:#FFF8F1!important}
+.calendar .day.selected::after{background:#F2C98F!important}
+.month-arrow{color:#854632!important}
+input,textarea,select{background:#FFFCF8!important;color:#50382F!important;border-color:#D9BBA9!important}
+input::placeholder,textarea::placeholder{color:#9B8175!important}
+label,.step-heading h3{color:#854632!important}
+.step span{background:#FFF8F1!important;border-color:#D9BBA9!important;color:#854632!important}
+.step.active span,.step.done span{background:#995941!important;border-color:#995941!important;color:#FFF8F1!important}
+.step.active,.step.done{color:#854632!important}
+.step-line{background:#D9BBA9!important}
+footer{color:#795F54!important}
+:focus-visible{outline:2px solid #C18A55!important;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.tile,.panel,button{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}}
+
 
 </style>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -475,7 +529,7 @@ nav button.active,nav .nav-instagram:active{color:#e4bd69}
   <section id="ministerios" class="view" data-requires-auth>
     <div class="section-head"><div><div class="eyebrow">Faça parte</div><h2>Ministérios e departamentos</h2></div></div>
     <div class="notice">Todos os usuários poderão conhecer os ministérios. Os líderes encaminharão conteúdos e alterações, que serão publicados somente após aprovação dos Apóstolos.</div>
-    <div class="grid">
+    <div class="grid ministry-folder-grid">
       <div class="tile"><span class="ico">♫</span><b>Louvor</b><small>Adoração e música</small></div>
       <div class="tile"><span class="ico">♧</span><b>Espaço Kids</b><small>Área própria do Departamento Infantil</small></div>
       <div class="tile"><span class="ico">♡</span><b>Mulheres</b><small>Comunhão e crescimento</small></div>
@@ -483,7 +537,6 @@ nav button.active,nav .nav-instagram:active{color:#e4bd69}
       <div class="tile"><span class="ico">✧</span><b>Mídia da Igreja</b><small>Galeria própria, restrita a membros</small></div>
       <div class="tile"><span class="ico">⌂</span><b>Famílias</b><small>Relacionamentos e comunhão</small></div>
       <div class="tile"><span class="ico">＋</span><b>Outros departamentos</b><small>Em atualização</small></div>
-    </div>
     <details class="panel ministry-group" id="diaconatoGroup">
       <summary><span class="ministry-summary-icon">✚</span><span><strong>Diaconato</strong><small>Recepção, acolhimento, cadastro de visitantes e escala de serviço</small></span></summary>
       <div class="ministry-group-content">
@@ -513,7 +566,7 @@ nav button.active,nav .nav-instagram:active{color:#e4bd69}
       </div>
     </details>
     <details class="panel ministry-group" id="cellLeaderGroup">
-      <summary><span class="ministry-summary-icon">⌂</span><span><strong>Líder de Célula</strong><small>Estudos para células, orientações e materiais de apoio</small></span></summary>
+      <summary><span class="ministry-summary-icon">⌂</span><span><strong>Líderes de Células</strong><small>Estudos, orientações e materiais de apoio</small></span></summary>
       <div class="ministry-group-content">
     <div class="section-head"><div><div class="eyebrow">Formação</div><h2>Estudos para células</h2></div></div>
     <div id="studies" class="panel">
@@ -526,6 +579,7 @@ nav button.active,nav .nav-instagram:active{color:#e4bd69}
     <div class="panel" id="cellLeadersPanel"><h3>Área dos líderes de células</h3><p>Espaço destinado às orientações, comunicados e materiais de apoio para os líderes de células. Os conteúdos serão disponibilizados conforme as permissões definidas pela liderança da igreja.</p></div>
       </div>
     </details>
+    </div>
   </section>
 
 
@@ -890,7 +944,7 @@ nav button.active,nav .nav-instagram:active{color:#e4bd69}
   <div id="mediaLightbox" class="media-lightbox" role="dialog" aria-modal="true" aria-label="Visualização da fotografia">
     <div class="media-lightbox-inner"><button type="button" class="media-lightbox-close" id="mediaLightboxClose">Fechar ✕</button><img id="mediaLightboxImage" alt="Fotografia da Igreja Comunidade Evangélica da Aliança"><div id="mediaLightboxCaption" class="media-lightbox-caption"></div></div>
   </div>
-  <footer>IGREJA COMUNIDADE EVANGÉLICA DA ALIANÇA · Aplicativo em desenvolvimento · versão 73</footer>
+  <footer>IGREJA COMUNIDADE EVANGÉLICA DA ALIANÇA · Aplicativo em desenvolvimento · versão 74</footer>
 </main>
 <nav class="app-bottom-nav" aria-label="Navegação principal">
   <button data-go="galeria"><span>▧</span>Mídia</button>
@@ -1777,7 +1831,8 @@ document.getElementById('exportCellRequestsPdf')?.addEventListener('click',()=>{
  if(!popup){msg.textContent='O navegador bloqueou a nova janela. Permita pop-ups para preparar o PDF.';return;}
  const esc=v=>String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
  const headers=Object.keys(rows[0]);
- popup.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solicitações de células</title><style>body{font:14px Arial,sans-serif;color:#222;padding:24px}h1{font-size:20px;color:#681d28}p{color:#555}.meta{margin-bottom:18px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #bbb;padding:7px;text-align:left;vertical-align:top}th{background:#f4ebdd;color:#681d28}@media print{body{padding:0}button{display:none}thead{display:table-header-group}tr{break-inside:avoid}}\n.birthday-list{display:grid;gap:8px;margin-top:10px}\n.birthday-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}\n.birthday-row strong{display:block;color:var(--navy);font-size:14px}\n.birthday-row small{display:block;color:var(--muted);margin-top:3px}\n.birthday-date{flex:0 0 auto;font-weight:700;color:var(--wine);background:#f7f1e7;border-radius:9px;padding:7px 10px;font-variant-numeric:tabular-nums}\n.birthday-today{border-color:var(--gold);background:#fffaf0}\n</style></head><body><h1>Igreja Comunidade Evangélica da Aliança</h1><h2>Solicitações de interesse em células</h2><p class="meta">Gerado em '+esc(new Date().toLocaleString('pt-BR'))+' · '+rows.length+' solicitação(ões)</p><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map(h=>'<td>'+esc(r[h])+'</td>').join('')+'</tr>').join('')+'</tbody></table><p>Use a opção Imprimir do navegador e escolha Salvar como PDF.</p><button onclick="window.print()">Imprimir / Salvar como PDF</button></body></html>');
+ popup.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solicitações de células</title><style>body{font:14px Arial,sans-serif;color:#222;padding:24px}h1{font-size:20px;color:#681d28}p{color:#555}.meta{margin-bottom:18px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #bbb;padding:7px;text-align:left;vertical-align:top}th{background:#f4ebdd;color:#681d28}@media print{body{padding:0}button{display:none}thead{display:table-header-group}tr{break-inside:avoid}}\n.birthday-list{display:grid;gap:8px;margin-top:10px}\n.birthday-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}\n.birthday-row strong{display:block;color:var(--navy);font-size:14px}\n.birthday-row small{display:block;color:var(--muted);margin-top:3px}\n.birthday-date{flex:0 0 auto;font-weight:700;color:var(--wine);background:#f7f1e7;border-radius:9px;padding:7px 10px;font-variant-numeric:tabular-nums}\n.birthday-today{border-color:var(--gold);background:#fffaf0}\n
+</style></head><body><h1>Igreja Comunidade Evangélica da Aliança</h1><h2>Solicitações de interesse em células</h2><p class="meta">Gerado em '+esc(new Date().toLocaleString('pt-BR'))+' · '+rows.length+' solicitação(ões)</p><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map(h=>'<td>'+esc(r[h])+'</td>').join('')+'</tr>').join('')+'</tbody></table><p>Use a opção Imprimir do navegador e escolha Salvar como PDF.</p><button onclick="window.print()">Imprimir / Salvar como PDF</button></body></html>`);;
  popup.document.close();msg.textContent='Relatório preparado. Na nova aba, escolha Imprimir e depois Salvar como PDF.';
 });
 // Solicitações de contato para células: gravação segura no Supabase (sem leitura pública).

@@ -1,0 +1,11 @@
+VERSÃO 75 — IDENTIDADE VISUAL TERRACOTA
+
+Atualização visual da Igreja Comunidade Evangélica da Aliança.
+- Paleta terracota, argila, areia, marfim e dourado suave.
+- Fundo claro para reduzir a sensação de aplicativo escuro.
+- Cabeçalho e rodapé em terracota com letras claras.
+- Cartões em marfim com textos em marrom-café para melhor leitura.
+- Botões, calendário, campos e estados selecionados harmonizados com a nova paleta.
+- Cache do aplicativo atualizado para carregar a nova identidade.
+
+Nenhuma funcionalidade, conteúdo ou estrutura de navegação foi intencionalmente removida.

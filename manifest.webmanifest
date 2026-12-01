@@ -5,9 +5,9 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0d172d",
-  "theme_color": "#0d172d",
-  "description": "Aplicativo da Igreja Comunidade Evangélica da Aliança — versão 69",
+  "background_color": "#995941",
+  "theme_color": "#995941",
+  "description": "Aplicativo da Igreja Comunidade Evangélica da Aliança — versão 75 — identidade terracota",
   "icons": [
     {
       "src": "./icon-192.png",
