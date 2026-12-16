@@ -1,0 +1,7 @@
+VERSÃO 80 — FILTROS EM NOSSAS CÉLULAS
+
+- Adicionados filtros por congregação: Sede — Brazlândia/DF, Jardim Botânico/DF e Vendinha/GO.
+- Na Sede, o filtro de região organiza Setor Norte, Setor Veredas, Vila São José, Chapadinha, Águas Lindas/GO e Ceilândia.
+- Incluído botão para limpar os filtros.
+- Mantidos os nomes dos líderes, endereços e formulário Quero conhecer uma célula.
+- Atualizada a versão do cache do aplicativo para carregar os novos filtros.
