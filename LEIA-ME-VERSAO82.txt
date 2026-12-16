@@ -1,0 +1,7 @@
+VERSÃO 82 — SOUALIANÇA
+
+Nome do aplicativo atualizado para SouAliança nos metadados do navegador e da instalação (PWA), incluindo nome curto, título da página, identificação na tela inicial do iPhone e compartilhamento.
+
+A identidade institucional Igreja Comunidade Evangélica da Aliança e os conteúdos internos foram preservados.
+
+Para que o novo nome apareça em um aplicativo já instalado, publique os arquivos atualizados e remova/adicionar novamente o atalho à tela inicial, se necessário.

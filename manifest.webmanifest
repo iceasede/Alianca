@@ -1,13 +1,13 @@
 {
-  "name": "Igreja Comunidade Evangélica da Aliança",
-  "short_name": "Igreja Aliança",
+  "name": "SouAliança",
+  "short_name": "SouAliança",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#995941",
   "theme_color": "#995941",
-  "description": "Aplicativo da Igreja Comunidade Evangélica da Aliança — versão 75 — identidade terracota",
+  "description": "Aplicativo SouAliança, da Igreja Comunidade Evangélica da Aliança.",
   "icons": [
     {
       "src": "./icon-192.png",

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#995941">
 <meta name="description" content="Aplicativo oficial da Igreja Comunidade Evangélica da Aliança">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Igreja Comunidade Evangélica da Aliança</title>
+<title>SouAliança</title>
 <style>
 :root{--navy:#681d28;--navy2:#7b2935;--gold:#c49a45;--cream:#f7f1e7;--ink:#35272a;--muted:#756b68;--white:#fff;--line:#e7dccb}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
@@ -412,7 +412,7 @@ nav button span,nav .nav-instagram span{ text-shadow:0 1px 1px rgba(0,0,0,.16); 
 </style>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Igreja Aliança">
+<meta name="apple-mobile-web-app-title" content="SouAliança">
 <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
@@ -1063,7 +1063,7 @@ const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISH
 const views=[...document.querySelectorAll('.view')], nav=[...document.querySelectorAll('nav button')];
 const shareAppButton=document.getElementById('shareAppButton');
 if(shareAppButton){shareAppButton.addEventListener('click',async()=>{
- const payload={title:'Igreja Comunidade Evangélica da Aliança',text:'Conheça o aplicativo da Igreja Comunidade Evangélica da Aliança.',url:location.href.split('#')[0]};
+ const payload={title:'SouAliança',text:'Conheça o aplicativo SouAliança, da Igreja Comunidade Evangélica da Aliança.',url:location.href.split('#')[0]};
  const msg=document.getElementById('shareAppMessage');
  try{if(navigator.share){await navigator.share(payload);}
  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(payload.url);msg.hidden=false;msg.textContent='Link do aplicativo copiado. Agora é só compartilhar com seus contatos.';}
