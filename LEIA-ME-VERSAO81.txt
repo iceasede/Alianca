@@ -1,0 +1,5 @@
+VERSÃO 81 — FLUXO INTERATIVO DE CÉLULAS
+- A tela inicia mostrando somente os filtros.
+- Os resultados aparecem depois da seleção da congregação; o filtro de região refina os resultados da Sede.
+- O botão Quero conhecer uma célula abre o formulário de pedido de contato, preenche congregação/região quando selecionadas e leva o usuário até o cadastro.
+- Mantidos os registros de células e o envio existente do formulário ao Supabase.

@@ -667,17 +667,16 @@ nav button span,nav .nav-instagram span{ text-shadow:0 1px 1px rgba(0,0,0,.16); 
 
   <section id="celulas" class="view">
     <div class="section-head"><div><div class="eyebrow">Comunhão e cuidado</div><h2>Nossas células</h2></div></div>
-    <div class="panel"><h3>Há um lugar para você!</h3><p>As células são momentos de comunhão, oração e crescimento na Palavra. Encontre uma região próxima e conheça os endereços dos encontros.</p><div class="notice" style="margin-top:10px">Se você se interessar por alguma célula, poderá manifestar seu interesse para que a equipe encaminhe seu pedido ao líder responsável. Ele poderá entrar em contato posteriormente para apresentar a célula e compartilhar mais informações. Os telefones pessoais dos líderes não são exibidos.</div></div>
     <div class="section-head"><div><div class="eyebrow">Encontre uma célula</div><h2>Escolha onde deseja participar</h2></div></div>
     <div class="panel cell-filter-panel">
       <div class="cell-filter-grid">
         <div><label for="cellCongregationFilter">Congregação</label><select id="cellCongregationFilter"><option value="todas">Todas as congregações</option><option value="sede">Sede — Brazlândia/DF</option><option value="jardim">Jardim Botânico/DF</option><option value="vendinha">Vendinha/GO</option></select></div>
         <div><label for="cellRegionFilter">Região</label><select id="cellRegionFilter"><option value="todas">Todas as regiões</option><option value="setor-norte">Setor Norte</option><option value="setor-veredas">Setor Veredas</option><option value="vila-sao-jose">Vila São José</option><option value="chapadinha">Chapadinha</option><option value="aguas-lindas">Águas Lindas/GO</option><option value="ceilandia">Ceilândia</option></select></div>
       </div>
-      <p class="cell-filter-help">Selecione uma congregação e, se desejar, uma região para localizar as células disponíveis.</p>
-      <button type="button" class="ghost" id="clearCellFilters">Limpar filtros</button>
+      <p class="cell-filter-help">Selecione a congregação e a região. As informações aparecerão somente após a escolha.</p>
+      <div class="cell-filter-actions"><button type="button" class="ghost" id="clearCellFilters">Limpar filtros</button><button type="button" class="primary" id="openCellInterest">Quero conhecer uma célula</button></div>
     </div>
-    <div class="panel" id="cellCongregationSede" data-cell-congregation="sede">
+    <div class="panel" id="cellCongregationSede" data-cell-congregation="sede" hidden>
       <h3>Sede — Brazlândia/DF</h3>
       <p class="muted">Células vinculadas à sede, organizadas por região. Os contatos telefônicos dos líderes não são publicados.</p>
       <div class="cell-region-group" data-cell-region="setor-norte">
@@ -722,9 +721,9 @@ nav button span,nav .nav-instagram span{ text-shadow:0 1px 1px rgba(0,0,0,.16); 
       <div class="cell-list"><article class="admin-person"><h4>Diac. Ramiro e Lúcia</h4><p><strong>Endereço:</strong> QNM 34, Conj. G2, Casa 51 – M Norte</p></article></div>
       </div>
     </div>
-    <div class="panel" data-cell-congregation="jardim"><h3>Jardim Botânico/DF</h3><p>As informações das células desta congregação serão incluídas após o recebimento da relação oficial.</p></div>
-    <div class="panel" data-cell-congregation="vendinha"><h3>Vendinha/GO</h3><p>As informações das células desta congregação serão incluídas após o recebimento da relação oficial.</p></div>
-    <div class="panel" id="cellInterestPanel"><h3>Quero conhecer uma célula</h3><p>Que alegria saber do seu interesse! Informe seu nome, telefone/WhatsApp, congregação e região de preferência. A equipe administrativa receberá sua solicitação para direcioná-la à liderança responsável.</p>
+    <div class="panel" data-cell-congregation="jardim" hidden><h3>Jardim Botânico/DF</h3><p>As informações das células desta congregação serão incluídas após o recebimento da relação oficial.</p></div>
+    <div class="panel" data-cell-congregation="vendinha" hidden><h3>Vendinha/GO</h3><p>As informações das células desta congregação serão incluídas após o recebimento da relação oficial.</p></div>
+    <div class="panel" id="cellInterestPanel" hidden><h3>Pedido para conhecer uma célula</h3><p>Que alegria saber do seu interesse! Informe seu nome, telefone/WhatsApp, congregação e região de preferência. A equipe administrativa receberá sua solicitação para direcioná-la à liderança responsável.</p>
       <form id="cellInterestForm" style="margin-top:14px">
         <div><label for="cellInterestName">Nome completo</label><input id="cellInterestName" name="full_name" autocomplete="name" maxlength="120" required placeholder="Digite seu nome completo"></div>
         <div><label for="cellInterestPhone">Telefone / WhatsApp</label><input id="cellInterestPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="(00) 00000-0000"></div>
@@ -1995,17 +1994,32 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
  }
  function applyFilters(){
   const selected=congregation.value,selectedRegion=region.value;
+  const hasSelection=selected!=='todas';
   document.querySelectorAll('[data-cell-congregation]').forEach(panel=>{
-   const show=(selected==='todas'||panel.dataset.cellCongregation===selected)&&!(selectedRegion!=='todas'&&panel.dataset.cellCongregation!=='sede');
-   panel.hidden=!show;
+   const matches=hasSelection&&panel.dataset.cellCongregation===selected;
+   panel.hidden=!matches;
   });
   document.querySelectorAll('.cell-region-group[data-cell-region]').forEach(group=>{
-   group.hidden=(selected!=='todas'&&selected!=='sede')||(selectedRegion!=='todas'&&group.dataset.cellRegion!==selectedRegion);
+   const regionMatches=selectedRegion==='todas'||group.dataset.cellRegion===selectedRegion;
+   group.hidden=selected!=='sede'||!regionMatches;
   });
  }
  congregation.addEventListener('change',()=>{updateRegionOptions();applyFilters();});
  region.addEventListener('change',applyFilters);
  clear?.addEventListener('click',()=>{congregation.value='todas';updateRegionOptions();region.value='todas';applyFilters();});
+ document.getElementById('openCellInterest')?.addEventListener('click',()=>{
+  const panel=document.getElementById('cellInterestPanel');
+  if(!panel)return;
+  panel.hidden=false;
+  const selected=congregation.value;
+  const map={sede:'Sede — Brazlândia/DF',jardim:'Jardim Botânico/DF',vendinha:'Vendinha/GO'};
+  const target=document.getElementById('cellInterestCongregation');
+  if(target&&map[selected])target.value=map[selected];
+  const regionTarget=document.getElementById('cellInterestRegion');
+  if(regionTarget&&region.value!=='todas')regionTarget.value=region.options[region.selectedIndex].text;
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('cellInterestName')?.focus({preventScroll:true});
+ });
  updateRegionOptions();applyFilters();
 })();
 </script>
@@ -2025,4 +2039,11 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
 .about-official-text li:last-child{margin-bottom:0}
 .about-official-text strong{color:var(--navy)}
 .about-signature{margin-top:14px!important;text-align:right;font-family:Georgia,serif;font-style:italic;color:var(--navy)!important}
+</style>
+
+<style id="cell-filter-app-flow">
+#celulas>.panel[data-cell-congregation][hidden],#cellInterestPanel[hidden]{display:none!important}
+.cell-filter-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cell-filter-actions button{flex:1;min-width:150px}
+#cellInterestPanel{scroll-margin-top:24px}
 </style>
