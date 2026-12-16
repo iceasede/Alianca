@@ -1,0 +1,9 @@
+VERSÃO 83 — CORREÇÃO DO LOGIN E SERVICE WORKER
+
+Corrigido o service worker que podia devolver resposta nula quando uma requisição falhava, causando a mensagem “FetchEvent.respondWith… Returned response is null”.
+
+Agora o service worker só intercepta requisições GET do próprio domínio. Chamadas externas, incluindo autenticação e APIs do Supabase, não são interceptadas. Em caso de falha de rede, usa cache quando disponível ou devolve uma resposta offline explícita (503), nunca null.
+
+O cache foi atualizado para soualianca-app-v83 e a página solicita atualização do service worker.
+
+Esta correção não altera contas, senhas, perfis ou dados do Supabase. Após publicar os arquivos, feche e reabra o aplicativo; se necessário, remova o atalho antigo da tela inicial e adicione novamente pelo Safari.

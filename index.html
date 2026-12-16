@@ -1972,7 +1972,9 @@ document.getElementById('cellInterestForm')?.addEventListener('submit',async eve
 document.getElementById('backToMembers')?.addEventListener('click',()=>go('membros'));
 showRegistrationStep(1);
 updateRestrictedAreas();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{});
+}
 
 // Filtros públicos de congregação e região na área Nossas Células.
 (()=>{
