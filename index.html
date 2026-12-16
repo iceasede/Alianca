@@ -519,7 +519,37 @@ nav button span,nav .nav-instagram span{ text-shadow:0 1px 1px rgba(0,0,0,.16); 
     <div class="panel"><h3>Nossa sede</h3><p>Quadra 06, Área Especial 01, Setor Veredas, Brazlândia/DF.</p></div>
     <div class="panel"><h3>Compartilhe nosso aplicativo</h3><p>Convide amigos e familiares para conhecer a Igreja Comunidade Evangélica da Aliança e acompanhar nossa programação.</p><button type="button" class="primary" id="shareAppButton" style="margin-top:12px">Compartilhar aplicativo</button><div id="shareAppMessage" class="notice" hidden role="status" aria-live="polite" style="margin-top:10px"></div></div>
 
-    <div class="notice" style="margin-top:12px">Este espaço poderá receber a declaração oficial de visão, missão, valores e história da igreja quando esses textos forem fornecidos pela liderança.</div>
+    <div class="panel about-official-text">
+      <h3>Nossa declaração</h3>
+      <ul>
+        <li>Reconhecemos que a Bíblia é a Palavra de Deus, divinamente inspirada, regra infalível de fé e de conduta, superior a consciência e ao intelecto humano, verdadeira e absoluta, sendo ela nossa <strong>ÚNICA REGRA DE FÉ</strong> (II Pedro 1.21);</li>
+        <li>Cremos que Deus se revelou como Pai, Filho e Espírito Santo (II Coríntios 13.13). E que o Senhor Jesus é a revelação de Deus;</li>
+        <li>Cremos na divindade de Jesus, em seu nascimento virginal, em sua morte expiatória, em sua ressurreição corporal e em sua ascensão à destra do Pai e que voltará para buscar sua igreja (I Tessalonicenses 4.14);</li>
+        <li>Cremos que o homem foi criado bom e justo, mas perdeu essa natureza por cair voluntariamente no pecado (Gênesis 1.26,27);</li>
+        <li>Cremos que a única esperança para a salvação do homem é através do Sangue redentor de Jesus Cristo (Hebreus 9.27);</li>
+        <li>Cremos que todos que se arrependem de seus pecados e crêem em <strong>JESUS CRISTO</strong> como seu <strong>SALVADOR e SENHOR</strong>, são salvos pela graça por meio da fé (Efésios 2.6,7);</li>
+        <li>Cremos que a santificação e a vida vitoriosa são requisitos para a Noiva de Cristo (Efésios 5.25,27).</li>
+      </ul>
+    </div>
+    <div class="panel about-official-text">
+      <h3>Visão e missão</h3>
+      <ul>
+        <li><strong>EVANGELISMO</strong> – Reconhecemos que é imperativo para obedecer ao IDE DE JESUS (Marcos 16.15). É realizado de forma contextualizada e que os mais variados métodos devem ser utilizados.</li>
+        <li><strong>ADORAÇÃO</strong> – Nosso amor e temor a DEUS expressam na adoração, e que o Louvor e Adoração a Deus são instrumento de libertação dos oprimidos (salmos 1 ao 150).</li>
+        <li><strong>GRUPOS PEQUENOS OU CÉLULAS</strong> – São partes integrantes da nossa estrutura de edificação da igreja local. Vemos nos pequenos grupos instrumentos eficientes para alcançar vidas e edificá-las inserindo-as à congregação. Permitindo ao mesmo tempo, que o maior número possível de crentes participe da liderança.</li>
+        <li><strong>ORAÇÃO</strong> – Move a vida da nossa igreja. Cremos na oração pessoal e comunitária.</li>
+      </ul>
+    </div>
+    <div class="panel about-official-text">
+      <h3>Valores</h3>
+      <ul>
+        <li>Fidelidade à Palavra de Deus;</li>
+        <li>Dependência de Deus e de seu Espírito;</li>
+        <li>Integridade de caráter e conduta;</li>
+        <li>Fazer e realizar as coisas com Excelência, pois, é para Deus que o fazemos.</li>
+      </ul>
+      <p class="about-signature">Apóstolo Omar Batista Filho</p>
+    </div>
   </section>
 
   <section id="presbiterio" class="view">
@@ -985,7 +1015,7 @@ nav button span,nav .nav-instagram span{ text-shadow:0 1px 1px rgba(0,0,0,.16); 
   <div id="mediaLightbox" class="media-lightbox" role="dialog" aria-modal="true" aria-label="Visualização da fotografia">
     <div class="media-lightbox-inner"><button type="button" class="media-lightbox-close" id="mediaLightboxClose">Fechar ✕</button><img id="mediaLightboxImage" alt="Fotografia da Igreja Comunidade Evangélica da Aliança"><div id="mediaLightboxCaption" class="media-lightbox-caption"></div></div>
   </div>
-  <footer>IGREJA COMUNIDADE EVANGÉLICA DA ALIANÇA · Aplicativo em desenvolvimento · versão 74</footer>
+  <footer>IGREJA COMUNIDADE EVANGÉLICA DA ALIANÇA · Aplicativo em desenvolvimento · versão 79</footer>
 </main>
 <nav class="app-bottom-nav" aria-label="Navegação principal">
   <button data-go="galeria"><span>▧</span>Mídia</button>
@@ -1924,4 +1954,10 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
 .calendar .day.selected::after{background:#F2C98F!important}
 .calendar-detail{background:#F5E8DE!important;border-color:#DDBEAA!important;color:#62463A!important}
 .calendar-detail strong,.calendar-month{color:#854632!important}
+
+.about-official-text ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.62}
+.about-official-text li{padding-left:3px;margin:0 0 9px}
+.about-official-text li:last-child{margin-bottom:0}
+.about-official-text strong{color:var(--navy)}
+.about-signature{margin-top:14px!important;text-align:right;font-family:Georgia,serif;font-style:italic;color:var(--navy)!important}
 </style>
